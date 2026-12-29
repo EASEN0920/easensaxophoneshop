@@ -9,19 +9,21 @@
     <meta name="description" content="TK SAXOPHONE 提供台製薩克斯風、Alto／Tenor 型號、吹嘴與配件選購，結合后里工藝與現場試吹體驗，協助初學者與進階演奏者找到適合自己的樂器。">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://tksaxophone.com/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TK SAXOPHONE">
     <meta property="og:title" content="TK SAXOPHONE 線上購物｜台製薩克斯風、吹嘴與配件選購">
     <meta property="og:description" content="提供台製薩克斯風、Alto／Tenor 型號、吹嘴與配件選購，結合后里工藝與現場試吹體驗，協助你找到適合自己的樂器。">
     <meta property="og:url" content="https://tksaxophone.com/">
-    <meta property="og:image" content="https://i.imgur.com/3jRKwrH.jpeg">
+    <meta property="og:image" content="https://tksaxophone.com/images/3jRKwrH.jpeg">
     <meta property="og:locale" content="zh_TW">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="TK SAXOPHONE 線上購物｜台製薩克斯風、吹嘴與配件選購">
     <meta name="twitter:description" content="提供台製薩克斯風、Alto／Tenor 型號、吹嘴與配件選購，結合后里工藝與現場試吹體驗。">
-    <meta name="twitter:image" content="https://i.imgur.com/3jRKwrH.jpeg">
+    <meta name="twitter:image" content="https://tksaxophone.com/images/3jRKwrH.jpeg">
 
     <script type="application/ld+json">
     {
@@ -29,7 +31,7 @@
       "@type": "Store",
       "name": "TK SAXOPHONE",
       "url": "https://tksaxophone.com/",
-      "image": "https://i.imgur.com/3jRKwrH.jpeg",
+      "image": "https://tksaxophone.com/images/3jRKwrH.jpeg",
       "description": "TK SAXOPHONE 提供台製薩克斯風、Alto／Tenor 型號、吹嘴與配件選購，結合后里工藝與現場試吹體驗，協助初學者與進階演奏者找到適合自己的樂器。",
       "telephone": "0911-375938",
       "address": {
@@ -59,6 +61,8 @@
         .pulse-soft { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.05); } }
         .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .hero-title { font-size: clamp(2rem, 9vw, 4.5rem); overflow-wrap: anywhere; }
+        .hero-subtitle { font-size: clamp(1.35rem, 6vw, 3.75rem); }
     </style>
 </head>
 <body>
@@ -91,9 +95,9 @@
                 <div className="h-[500px] w-full bg-stone-900">
                     <img src={img} alt={`${name} - TK SAXOPHONE`} className="w-full h-full object-contain object-bottom transition duration-1000 group-hover:scale-105" />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-10 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent">
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent">
                     <span className="text-[10px] font-black text-amber-500 tracking-[0.4em] uppercase mb-3 block italic">{tag}</span>
-                    <h4 className="text-4xl font-black mb-4 italic text-white">{name}</h4>
+                    <h4 className="text-2xl md:text-4xl font-black mb-4 italic text-white break-words">{name}</h4>
                     <p className="text-stone-300 font-light max-w-sm">{desc}</p>
                 </div>
             </div>
@@ -164,7 +168,7 @@
                                 id: edge.node.id,
                                 name: edge.node.title,
                                 price: edge.node.priceRange.minVariantPrice.amount,
-                                img: edge.node.images.edges[0]?.node.url || 'https://i.imgur.com/f3sTY2J.jpeg',
+                                img: edge.node.images.edges[0]?.node.url || '/images/f3sTY2J.jpeg',
                                 url: `https://${SHOPIFY_DOMAIN}/products/${edge.node.handle}`,
                                 hidePrice: edge.node.title.includes('傳奇') || edge.node.title.includes('雅柏')
                             })));
@@ -210,7 +214,7 @@
                         <nav className="fixed w-full z-50 bg-stone-900/95 text-white backdrop-blur-md border-b border-stone-800 shadow-xl">
                             <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center text-left">
                                 <div className="flex items-center gap-4 cursor-pointer" onClick={() => changePage('home')}>
-                                    <img src="https://i.imgur.com/H7NWyZP.png" alt="TK SAXOPHONE Logo" className="h-10 w-auto" />
+                                    <img src="/images/H7NWyZP.png" alt="TK SAXOPHONE Logo" className="h-10 w-auto" />
                                     <div className="flex flex-col border-l border-stone-700 pl-4 leading-tight">
                                         <span className="text-xl font-bold tracking-widest text-amber-500 italic uppercase">TK SAXOPHONE</span>
                                         <span className="text-[9px] tracking-[0.2em] text-stone-400 font-bold uppercase mt-1 text-nowrap">台製薩克斯風 | 后里傳承</span>
@@ -255,7 +259,7 @@
                         </div>
                     </aside>
 
-                    <main className="pt-20 flex-1">
+                    <main className="pt-20 pb-28 flex-1">
                         {currentPage === 'home' && <HomePage onExplore={() => changePage('products')} />}
                         {currentPage === 'news' && <NewsPage articles={newsArticles} loading={newsLoading} />}
                         {currentPage === 'lessons' && <LessonsPage />}
@@ -266,11 +270,11 @@
                         {currentPage === 'return' && <PolicyPage title="退換貨政策 Return Policy" content="享有商品到貨次日起七天內之鑑賞期（非試用期）。因樂器屬衛生考量之商品，吹嘴類商品拆封後除非瑕疵恕不接受退換。" />}
                     </main>
 
-                    <footer className="bg-stone-950 text-stone-500 py-16 text-left mt-auto">
+                    <footer className="bg-stone-950 text-stone-500 py-16 pb-32 text-left mt-auto">
                         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-left">
                             <div className="col-span-2 text-left">
                                 <div className="flex items-center gap-4 mb-6">
-                                    <img src="https://i.imgur.com/H7NWyZP.png" alt="TK Logo Footer" className="h-8 opacity-90" />
+                                    <img src="/images/H7NWyZP.png" alt="TK Logo Footer" className="h-8 opacity-90" />
                                     <span className="text-xl font-bold tracking-widest text-white italic uppercase">TK SAXOPHONE</span>
                                 </div>
                                 <p className="text-sm leading-relaxed max-w-sm">八十年，我們只專心做好一件事：製作與靈魂共鳴的薩克斯風。傳承后里張連昌工藝，堅持 100% 台灣製造。</p>
@@ -293,9 +297,9 @@
                     </footer>
 
                     {/* LINE 懸浮按鈕：根據當前頁面自動切換連結 */}
-                    <a href={activeLineLink} target="_blank" rel="noopener noreferrer" className="fixed bottom-8 right-8 z-[100] flex items-center gap-3 bg-[#06C755] text-white px-6 py-4 rounded-full shadow-2xl hover:bg-[#05b34c] transition-all transform hover:scale-105 group pulse-soft">
+                    <a href={activeLineLink} target="_blank" rel="noopener noreferrer" className="fixed bottom-3 right-3 md:bottom-8 md:right-6 z-[100] flex items-center gap-3 bg-[#06C755] text-white px-4 py-3 md:px-6 md:py-4 rounded-full shadow-2xl hover:bg-[#05b34c] transition-all transform hover:scale-105 group pulse-soft">
                         <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.083.922.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975 1.425-1.594 2.547-3.834 2.547-5.968zm-14.587 3.858c0 .428-.347.775-.775.775h-3.136c-.428 0-.775-.347-.775-.775v-6.223c0-.428.347-.775.775-.775s.775.347.775.775v5.448h2.361c.428 0 .775.347.775.775zm3.109 0c0 .428-.347.775-.775.775s-.775-.347-.775-.775v-6.223c0-.428.347-.775.775-.775s.775.347.775.775v6.223zm6.347 0c0 .428-.347.775-.775.775h-3.136c-.428 0-.775-.347-.775-.775v-6.223c0-.428.347-.775.775-.775s.775.347.775.775v5.448h2.361c.428 0 .775.347.775.775zm2.744-2.583c0 .428-.347.775-.775.775h-2.361v.775h2.361c.428 0 .775.347.775.775s-.347.775-.775.775h-3.136c-.428 0-.775-.347-.775-.775v-6.223c0-.428.347-.775.775-.775h3.136c.428 0 .775.347.775.775s-.347.775-.775.775h-2.361v.775h2.361c.428 0 .775.347.775.775z"/></svg>
-                        <span className="font-bold tracking-widest text-sm whitespace-nowrap">LINE 即時諮詢</span>
+                        <span className="font-bold tracking-widest text-sm whitespace-nowrap hidden sm:inline">LINE 即時諮詢</span>
                     </a>
                 </div>
             );
@@ -305,15 +309,15 @@
             <div className="animate-fade-in text-left">
                 <section className="relative h-[90vh] flex items-center overflow-hidden">
                     <div className="absolute inset-0 text-left">
-                        <img src="https://i.imgur.com/3jRKwrH.jpeg" className="w-full h-full object-cover shadow-2xl" alt="TK SAXOPHONE 台中薩克斯風旗艦店" />
+                        <img src="/images/3jRKwrH.jpeg" className="w-full h-full object-cover shadow-2xl" alt="TK SAXOPHONE 台中薩克斯風旗艦店" />
                         <div className="absolute inset-0 bg-stone-950/40"></div>
                     </div>
                     <div className="relative max-w-7xl mx-auto px-6 w-full text-left">
                         <div className="max-w-4xl space-y-8">
                             <div className="inline-block py-1 px-3 bg-amber-600 text-white text-[10px] font-black tracking-[0.4em] uppercase rounded shadow-lg text-left">Since 1946 Legacy</div>
-                            <h1 className="text-6xl md:text-7xl font-black text-white leading-tight italic drop-shadow-2xl text-left">
+                            <h1 className="hero-title font-black text-white leading-tight italic drop-shadow-2xl text-left">
                                 TK SAXOPHONE
-                                <span className="text-amber-500 text-4xl md:text-6xl block mt-4 text-left">
+                                <span className="hero-subtitle text-amber-500 block mt-4 text-left">
                                     台製薩克斯風・吹嘴・配件選購
                                 </span>
                             </h1>
@@ -333,8 +337,8 @@
                             <p className="text-stone-500 text-sm tracking-[0.2em] uppercase italic font-bold">Trusted by World-Class Artists</p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
-                            <ArtistCard tag="Official Endorser" name="陳嘉俊 (Wilson Chen)" desc="其個人專屬「嘉」Model 系列在全球爵士圈享有盛譽。" img="https://i.imgur.com/QsOg9vX.jpeg" />
-                            <ArtistCard tag="Saxophone Queen" name="小林香織 (Kaori Kobayashi)" desc="多次巡迴演出指定使用 TK 系列產品。" img="https://i.imgur.com/MgniwDh.jpeg" />
+                            <ArtistCard tag="Official Endorser" name="陳嘉俊 (Wilson Chen)" desc="其個人專屬「嘉」Model 系列在全球爵士圈享有盛譽。" img="/images/QsOg9vX.jpeg" />
+                            <ArtistCard tag="Saxophone Queen" name="小林香織 (Kaori Kobayashi)" desc="多次巡迴演出指定使用 TK 系列產品。" img="/images/MgniwDh.jpeg" />
                         </div>
                     </div>
                 </section>
@@ -347,7 +351,7 @@
                     <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
                         {["7h8Tm2w", "ub1b35l", "aN0jyY4", "mOrQ8ou"].map((id) => (
                             <div key={id} className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-stone-100 group">
-                                <img src={`https://i.imgur.com/${id}.jpeg`} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="TK 精緻工藝" />
+                                <img src={`/images/${id}.jpeg`} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="TK 精緻工藝" />
                             </div>
                         ))}
                     </div>
@@ -460,16 +464,16 @@
                 <div className="pt-20 border-t border-stone-200 text-left">
                     <div className="text-center mb-16"><h3 className="text-3xl font-black italic text-stone-900 mb-4">頂尖師資</h3><p className="text-stone-400 text-sm font-light italic uppercase tracking-widest">Elite Faculty: Expert Guidance</p></div>
                     <div className="space-y-16">
-                        <TeacherCard name="Ping 瓶子" title="薩克斯風演奏家" img="https://i.imgur.com/uWZgqIt.jpeg" exp="六度受邀請於台中市爵士音樂節演出；第一屆 ACG 音樂大賽全國亞軍。" edu="目前為台中市上安國小音樂班指導老師；十多年教學經驗。" />
-                        <TeacherCard name="涂譯翔" title="演奏家 / 爵士樂教育工作者" img="https://i.imgur.com/B28q7If.jpeg" exp="現任台中爵序大樂團團長；活躍於台中爵士音樂節、大型商演。" edu="輔仁大學音樂系爵士演奏主修；MileSpace 創辦人。" quote="「學會吹薩克斯風，不只是學會音階，而是學會用音樂說話。」" />
-                        <TeacherCard name="葉嘉淇" title="專業薩克斯風演奏家" img="https://i.imgur.com/N8ccLCT.jpeg" exp="布拉格全國音樂大賽第一名；活躍於國家級演出場地及電視媒體。" edu="擁有紮實古典基礎，擅長流行、爵士與商業演出；教學風格細膩。" quote="「技巧是基礎，音樂是靈魂。」" />
+                        <TeacherCard name="Ping 瓶子" title="薩克斯風演奏家" img="/images/uWZgqIt.jpeg" exp="六度受邀請於台中市爵士音樂節演出；第一屆 ACG 音樂大賽全國亞軍。" edu="目前為台中市上安國小音樂班指導老師；十多年教學經驗。" />
+                        <TeacherCard name="涂譯翔" title="演奏家 / 爵士樂教育工作者" img="/images/B28q7If.jpeg" exp="現任台中爵序大樂團團長；活躍於台中爵士音樂節、大型商演。" edu="輔仁大學音樂系爵士演奏主修；MileSpace 創辦人。" quote="「學會吹薩克斯風，不只是學會音階，而是學會用音樂說話。」" />
+                        <TeacherCard name="葉嘉淇" title="專業薩克斯風演奏家" img="/images/N8ccLCT.jpeg" exp="布拉格全國音樂大賽第一名；活躍於國家級演出場地及電視媒體。" edu="擁有紮實古典基礎，擅長流行、爵士與商業演出；教學風格細膩。" quote="「技巧是基礎，音樂是靈魂。」" />
                     </div>
                 </div>
             </div>
         );
 
         const ProductsPage = ({ products, loading }) => (
-            <div className="max-w-7xl mx-auto px-6 py-20 text-left">
+            <div className="max-w-7xl mx-auto px-6 lg:pr-56 pt-20 pb-36 text-left">
                 <div className="text-center mb-16"><h2 className="text-4xl font-black italic mb-4 tracking-tight text-stone-900">旗艦產品系列</h2><p className="text-stone-400 font-light italic">台製薩克斯風精品。享受最專業的線上選購體驗。</p></div>
                 {loading ? <div className="flex flex-col items-center justify-center py-24 text-center"><LucideIcon name="Loader2" className="animate-spin text-amber-500 mx-auto" size={48} /></div> : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
@@ -504,7 +508,7 @@
                                 <p className="text-sm text-stone-500 font-light leading-relaxed">在后里，金屬敲擊的共鳴聲已交織了八十個春秋。張氏家族堅持台製薩克斯風的品質守護，承載著一甲子的呼吸與傳承。</p>
                             </div>
                         </div>
-                        <img src="https://i.imgur.com/ub1b35l.jpeg" className="rounded-3xl shadow-xl w-full object-cover aspect-[3/4]" alt="台製薩克斯風歷史" />
+                        <img src="/images/ub1b35l.jpeg" className="rounded-3xl shadow-xl w-full object-cover aspect-[3/4]" alt="台製薩克斯風歷史" />
                     </div>
                 </div>
             </div>
@@ -541,14 +545,13 @@
       gtag('js', new Date());
       gtag('config', 'G-VT59B60JMH');
     </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJBF2GCHM7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJBF2GCHM7');
+    </script>
 </body>
 </html>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WJBF2GCHM7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-WJBF2GCHM7');
-</script>
