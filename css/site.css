@@ -413,3 +413,20 @@ a { color: inherit; }
   .product-grid { padding-right: 4.4rem; }
   .narrow .product-grid { padding-right: 4.4rem; }
 }
+
+/* Lessons page only: show each teacher photo in full, with no cropping. */
+.page-lessons .teacher {
+  align-items: start;
+}
+.page-lessons .teacher img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  background: var(--stone-100);
+}
+@media (min-width: 768px) {
+  .page-lessons .teacher img {
+    height: auto;
+  }
+}
