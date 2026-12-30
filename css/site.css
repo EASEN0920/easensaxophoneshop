@@ -103,7 +103,7 @@ a { color: inherit; }
 .nav-desktop a[aria-current="page"] {
   color: var(--amber-400);
 }
-.nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+.nav-actions { display: flex; align-items: center; gap: 0.55rem; }
 .btn, .btn-amber, .btn-dark, .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -121,6 +121,15 @@ a { color: inherit; }
   color: #fff;
   padding: 0.7rem 1.15rem;
   font-size: 0.72rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+.hero .btn-ghost {
+  background: rgba(255,255,255,0.14);
 }
 .btn-amber:hover { background: var(--amber-700); }
 .btn-dark {
@@ -294,7 +303,22 @@ a { color: inherit; }
   color: #9a3412;
 }
 
-.product-grid { display: grid; gap: 1.25rem; padding-bottom: 5.5rem; padding-right: 11rem; }
+.product-grid,
+#products {
+  scroll-margin-top: 6rem;
+}
+.product-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 7rem;
+  padding-right: 11.5rem;
+}
+.product-group-title {
+  grid-column: 1 / -1;
+  margin: 1.4rem 0 0;
+  font-size: 1.25rem;
+  font-style: italic;
+}
 .product-card {
   background: #fff;
   border: 1px solid var(--stone-100);
@@ -312,7 +336,25 @@ a { color: inherit; }
 }
 .product-card .body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
 .product-card h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
-.price { color: var(--amber-700); font-weight: 900; font-size: 1.2rem; margin: 0 0 1rem; }
+.product-badge {
+  margin: 0 0 0.45rem;
+  color: var(--amber-700);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.product-badge-online { color: #3f6212; }
+.product-badge-soldout { color: #9a3412; }
+.price { color: var(--amber-700); font-weight: 900; font-size: 1.2rem; margin: 0 0 0.35rem; }
+.price-note { margin: 0 0 1rem; font-size: 0.78rem; }
+.product-card .price + .btn-dark,
+.product-card .muted + .btn-dark { margin-top: auto; }
+.shop-paths { margin-top: 2rem; }
+.shop-paths .card { display: flex; flex-direction: column; }
+.shop-paths .cta-row { margin-top: auto; }
+.jump-link { margin: 1rem 0 0; }
+.jump-link a { color: var(--amber-700); font-weight: 800; text-decoration: none; }
+.page-hero .jump-link a { color: var(--amber-400); }
 .crumbs {
   font-size: 0.85rem;
   color: var(--stone-500);
@@ -396,9 +438,17 @@ a { color: inherit; }
   .btn-shop { display: inline-flex; }
 }
 @media (max-width: 1023px) {
-  .btn-shop { display: none; }
+  .btn-shop {
+    display: inline-flex;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+  .brand-text { padding-left: 0.6rem; }
+  .brand-tag { display: none; }
+  .brand-name { font-size: 0.92rem; letter-spacing: 0.08em; }
 }
-.narrow .product-grid { padding-right: 0; }
+.narrow .product-grid { padding-right: 10.5rem; }
 @media (min-width: 768px) {
   .narrow .product-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -409,9 +459,16 @@ a { color: inherit; }
     height: 3.25rem;
     padding: 0;
     justify-content: center;
+    right: 0.7rem;
+    bottom: 0.7rem;
   }
-  .product-grid { padding-right: 4.4rem; }
-  .narrow .product-grid { padding-right: 4.4rem; }
+  .product-grid,
+  .narrow .product-grid {
+    padding-right: 4.6rem;
+    padding-bottom: 6.5rem;
+  }
+  .nav-wrap { padding: 0 0.85rem; min-height: 4.4rem; }
+  .brand img { height: 2.1rem; }
 }
 
 /* Lessons page only: same 2:3 frame for every teacher photo. */
