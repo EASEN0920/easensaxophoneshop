@@ -414,16 +414,27 @@ a { color: inherit; }
   .narrow .product-grid { padding-right: 4.4rem; }
 }
 
-/* Lessons page only: show each teacher photo in full, with no cropping. */
+/* Lessons page only: same 2:3 frame for every teacher photo. */
 .page-lessons .teacher {
   align-items: start;
 }
 .page-lessons .teacher img {
   width: 100%;
   height: auto;
-  object-fit: contain;
-  object-position: center;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: 50% 0%;
   background: var(--stone-100);
+}
+.page-lessons .teacher img.teacher-photo-ping {
+  /* Keep Ping's head and right arm in frame; leave the guitarist fully out. */
+  object-position: 52% 18%;
+}
+.page-lessons .teacher img.teacher-photo-tu {
+  object-position: 50% 0%;
+}
+.page-lessons .teacher img.teacher-photo-ye {
+  object-position: 50% 0%;
 }
 @media (min-width: 768px) {
   .page-lessons .teacher img {
